@@ -23,7 +23,7 @@ export default { async fetch(req, env) {
     const r = await fetch("https://www.kaggle.com/mcp", {method:"POST", headers:{authorization:"Bearer "+token,"content-type":"application/json",accept:"application/json, text/event-stream","mcp-session-id":sid}, body:JSON.stringify({jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"save_notebook",arguments:{new_title:"voicebridge-cloud",text:code,language:"python",kernel_type:"script",is_private:true}}})});
     const t = await r.text();
     const ok = r.ok && !t.includes('"isError":true') && !t.includes("error_message");
-    return Response.json({ok,error:ok?"":t.slice(0,300)});
+    return Response.json({ok,error:ok?"":("init_status="+init.status+" sid="+(sid?"yes":"no")+" "+t.slice(0,300))});
   }
   if (u.pathname === "/api/upload-result" && req.method === "POST") {
     const d = await req.json().catch(()=>({}));
