@@ -20,7 +20,7 @@ export default { async fetch(req, env) {
     // Kaggle 官方文檔: MCP https://www.kaggle.com/mcp, Bearer KGAT token,
     // tools/call save_notebook = 新建/更改筆記本並由頭運行到尾 (snake_case 欄位)
     const init=await fetch("https://www.kaggle.com/mcp",{method:"POST",headers:{authorization:"Bearer "+token,"content-type":"application/json",accept:"application/json, text/event-stream"},body:JSON.stringify({jsonrpc:"2.0",id:0,method:"initialize",params:{protocolVersion:"2025-03-26",capabilities:{},clientInfo:{name:"voicebridge",version:"1"}}})}); const sid=init.headers.get("mcp-session-id")||"";
-    const r = await fetch("https://www.kaggle.com/mcp", {method:"POST", headers:{authorization:"Bearer "+token,"content-type":"application/json",accept:"application/json, text/event-stream","mcp-session-id":sid}, body:JSON.stringify({jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"save_notebook",arguments:{request:{new_title:"voicebridge-cloud",text:code,language:"python",kernel_type:"script",is_private:true}}}})});
+    const r = await fetch("https://www.kaggle.com/mcp", {method:"POST", headers:{authorization:"Bearer "+token,"content-type":"application/json",accept:"application/json, text/event-stream","mcp-session-id":sid}, body:JSON.stringify({jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"save_notebook",arguments:{request:{newTitle:"voicebridge-cloud",text:code,language:"python",kernelType:"script",isPrivate:true}}}})});
     const t = await r.text();
     const ok = r.ok && !t.includes('"isError":true') && !t.includes("error_message");
     return Response.json({ok,error:ok?"":("init_status="+init.status+" sid="+(sid?"yes":"no")+" "+t.slice(0,300))});
