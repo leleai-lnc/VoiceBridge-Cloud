@@ -1,8 +1,7 @@
 name = "voicebridge-cloud"
 main = "src/index.js"
 compatibility_date = "2025-01-01"
-# 用戶先建立 Cloudflare 數據庫，再取消註解綁定，填 database_id
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "voicebridge"
-# database_id = "REPLACE_AFTER_CREATE"
+[[d1_databases]]
+binding = "DB"
+database_name = "voicebridge"
+database_id = "bde3e962-7eaf-44c9-89a0-88806fea6264"
